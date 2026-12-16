@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e12">
+  <meta name="description" content="Тренировочный тест по Blender: 60 вопросов, случайный порядок вопросов и вариантов, мгновенная проверка ответов и пояснения.">
+  <title>Подготовка к сессии — Blender</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="top">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 3.2 27 9.6v12.8L16 28.8 5 22.4V9.6L16 3.2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M5 9.6 16 16l11-6.4M16 16v12.8" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="top-copy">
+        <p class="eyebrow">Тренировочный тест</p>
+        <h1>Подготовка к сессии</h1>
+        <p class="subtitle">Blender · 60 вопросов</p>
+      </div>
+      <div id="best-chip" class="best-chip hidden" title="Лучший результат на этом устройстве">
+        <span class="best-chip-label">Лучший результат</span>
+        <strong id="best-score">0%</strong>
+      </div>
+    </header>
+
+    <section id="start-screen" class="panel start-screen" aria-labelledby="start-heading">
+      <div class="hero-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 3.2 27 9.6v12.8L16 28.8 5 22.4V9.6L16 3.2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M5 9.6 16 16l11-6.4M16 16v12.8" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M10.5 12.8 16 16l5.5-3.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" opacity=".45"/>
+        </svg>
+      </div>
+      <h2 id="start-heading">Готова проверить знания перед сессией?</h2>
+      <p class="lead">Вопросы и варианты ответов перемешиваются. После каждого ответа ты сразу увидишь, верно ли ответила, и короткое пояснение.</p>
+
+      <ul class="feature-list">
+        <li>
+          <span class="check" aria-hidden="true">✓</span>
+          <div><strong>60 вопросов</strong><small>из файла «вопросы.docx» — без лишнего</small></div>
+        </li>
+        <li>
+          <span class="check" aria-hidden="true">✓</span>
+          <div><strong>Случайный порядок</strong><small>вопросы и варианты ответов каждый раз новые</small></div>
+        </li>
+        <li>
+          <span class="check" aria-hidden="true">✓</span>
+          <div><strong>Мгновенная проверка</strong><small>правильный ответ и пояснение сразу на экране</small></div>
+        </li>
+        <li>
+          <span class="check" aria-hidden="true">✓</span>
+          <div><strong>Итог и разбор ошибок</strong><small>в конце — процент, статистика и работа над ошибками</small></div>
+        </li>
+      </ul>
+
+      <button id="start-btn" class="btn primary btn-wide" type="button">
+        Начать тест <span class="btn-icon" aria-hidden="true">→</span>
+      </button>
+      <p class="keyboard-hint">
+        <kbd>1</kbd>–<kbd>4</kbd> или <kbd>A</kbd>–<kbd>D</kbd> — выбрать ответ
+        <span aria-hidden="true">·</span>
+        <kbd>Enter</kbd> — проверить и продолжить
+      </p>
+      <p class="small-note">Можно проходить сколько угодно раз — порядок вопросов каждый раз будет другим.</p>
+      <p id="load-error" class="load-error hidden" role="alert">Не удалось загрузить вопросы. Проверь, что файл <code>questions.js</code> лежит рядом с <code>index.html</code>.</p>
+    </section>
+
+    <section id="quiz-screen" class="panel quiz-screen hidden" aria-labelledby="question-text">
+      <div class="quiz-meta">
+        <span id="question-counter" class="question-counter">Вопрос 1 из 60</span>
+        <span id="topic-badge" class="badge">Тема</span>
+      </div>
+      <div id="progress-track" class="progress-track" role="progressbar" aria-label="Прогресс теста" aria-valuemin="0" aria-valuemax="60" aria-valuenow="1">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+
+      <p class="question-type">Выбери один вариант ответа</p>
+      <h2 id="question-text" class="question-text" tabindex="-1"></h2>
+      <div id="options" class="options" role="group" aria-labelledby="question-text"></div>
+
+      <div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+
+      <div class="actions">
+        <button id="next-btn" class="btn primary" type="button" disabled>
+          Проверить ответ <span class="btn-icon" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <p class="small-note quiz-note">
+        Выбери один вариант ответа. Клавиши <kbd>1</kbd>–<kbd>4</kbd> или <kbd>A</kbd>–<kbd>D</kbd> тоже работают.
+      </p>
+    </section>
+
+    <section id="result-screen" class="panel result-screen hidden" aria-labelledby="result-heading">
+      <div class="result-top">
+        <div id="score-ring" class="score-ring" aria-hidden="true">
+          <div class="score-ring-inner">
+            <strong id="score-percent">0%</strong>
+            <span>результат</span>
+          </div>
+        </div>
+        <div class="result-copy">
+          <p class="eyebrow">Тест завершён</p>
+          <h2 id="result-heading" class="result-heading" tabindex="-1">Отличная работа!</h2>
+          <p id="score-summary" class="result-summary"></p>
+        </div>
+      </div>
+
+      <div class="result-stats">
+        <div class="stat stat-correct"><strong id="correct-count">0</strong><span>Правильных</span></div>
+        <div class="stat stat-wrong"><strong id="wrong-count">0</strong><span>Ошибок</span></div>
+        <div class="stat"><strong id="total-count">60</strong><span>Всего вопросов</span></div>
+      </div>
+
+      <div id="review-section" class="review-section hidden">
+        <div class="review-heading">
+          <h3 id="review-title">Разбор ошибок</h3>
+          <p>Нажми на вопрос, чтобы увидеть свой ответ, правильный вариант и пояснение.</p>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </div>
+
+      <div id="perfect-block" class="perfect-block hidden">
+        <span class="perfect-icon" aria-hidden="true">✓</span>
+        <span>Ошибок нет — все 60 ответов верные. Отличная подготовка к сессии!</span>
+      </div>
+
+      <div class="result-actions">
+        <button id="restart-btn" class="btn primary" type="button">
+          Пройти ещё раз <span class="btn-icon" aria-hidden="true">↻</span>
+        </button>
+      </div>
+      <p class="small-note">При новом запуске вопросы и варианты ответов перемешаются заново.</p>
+    </section>
+
+    <footer>
+      <span>Blender · Подготовка к сессии</span>
+      <span>Тренируйся в своём темпе</span>
+    </footer>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
